@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.home-assistant-toggles" path="/org/gnome/shell/extensions/home-assistant-toggles/">
+    <key name="buttons" type="aa{ss}">
+      <default>[]</default>
+    </key>
+    <key name="url" type="s">
+      <default>''</default>
+    </key>
+  </schema>
+</schemalist>

@@ -1,0 +1,7 @@
+{
+  "uuid": "home-assistant-toggles@local",
+  "name": "Home Assistant Toggles",
+  "description": "Toggle Home Assistant devices from Quick Settings",
+  "settings-schema": "org.gnome.shell.extensions.home-assistant-toggles",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"]
+}
