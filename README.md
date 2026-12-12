@@ -15,3 +15,7 @@ Log out and back in, then:
 ## Use
 
 Open the settings with `gnome-extensions prefs home-assistant-toggles@local` or from the Extensions app. For Home Assistant, enter its address and a long-lived access token (stored in your keyring), press **Connect**, then add a device. Custom commands work too.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).

@@ -2,6 +2,8 @@
   "uuid": "home-assistant-toggles@local",
   "name": "Home Assistant Toggles",
   "description": "Toggle Home Assistant devices from Quick Settings",
+  "version-name": "0.1.0",
+  "url": "https://github.com/outusuke/home-assistant-toggles",
   "settings-schema": "org.gnome.shell.extensions.home-assistant-toggles",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"]
 }

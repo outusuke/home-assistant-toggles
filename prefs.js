@@ -34,6 +34,7 @@ export default class HomeAssistantTogglesPreferences extends ExtensionPreference
         this._list = new Adw.PreferencesGroup({title: 'Your buttons'});
         page.add(this._list);
         page.add(this._connectionGroup());
+        page.add(this._aboutGroup());
         window.add(page);
 
         this._settings = this.getSettings();
@@ -108,6 +109,34 @@ export default class HomeAssistantTogglesPreferences extends ExtensionPreference
                 connect();
         }).catch(error => this._toast(error.message));
         return group;
+    }
+
+    _aboutGroup() {
+        const group = new Adw.PreferencesGroup();
+        const row = new Adw.ActionRow({title: 'About', activatable: true});
+        row.add_suffix(new Gtk.Image({iconName: 'go-next-symbolic'}));
+        row.connect('activated', () => this._about());
+        group.add(row);
+        return group;
+    }
+
+    _about() {
+        const {name, url} = this.metadata;
+        const details = {
+            applicationName: name,
+            developerName: 'outusuke',
+            version: this.metadata['version-name'],
+            website: url,
+            issueUrl: `${url}/issues`,
+            licenseType: Gtk.License.GPL_3_0,
+            copyright: '© 2026 outusuke',
+        };
+        // Adw.AboutDialog needs libadwaita 1.5; GNOME 45 only has AboutWindow.
+        if (Adw.AboutDialog) {
+            new Adw.AboutDialog(details).present(this._window);
+        } else {
+            new Adw.AboutWindow({...details, transientFor: this._window, modal: true}).present();
+        }
     }
 
     _edit(index) {
